@@ -6,7 +6,7 @@ const Dashboard = () => {
     <Layout>
 
       {/* TITLE */}
-      <h1 className="text-3xl md:text-5xl font-bold mb-8 text-center">
+      <h1 className="text-3xl md:text-4xl font-bold text-center mb-6">
         Dashboard Overview
       </h1>
 
@@ -15,16 +15,17 @@ const Dashboard = () => {
 
 
 
+
       {/* TOP CARDS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 w-full">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-        <div className="bg-white shadow rounded-lg p-6 text-center">
+        <div className="bg-white rounded-lg shadow p-5 text-center">
 
-          <h2 className="text-gray-500 font-semibold text-lg">
+          <h2 className="text-gray-500 font-semibold text-base">
             Total Employees
           </h2>
 
-          <p className="text-4xl font-bold text-teal-600 mt-2">
+          <p className="text-3xl font-bold text-teal-600 mt-2">
             4
           </p>
 
@@ -37,13 +38,13 @@ const Dashboard = () => {
 
 
 
-        <div className="bg-white shadow rounded-lg p-6 text-center">
+        <div className="bg-white rounded-lg shadow p-5 text-center">
 
-          <h2 className="text-gray-500 font-semibold text-lg">
+          <h2 className="text-gray-500 font-semibold text-base">
             Total Departments
           </h2>
 
-          <p className="text-4xl font-bold text-yellow-500 mt-2">
+          <p className="text-3xl font-bold text-yellow-500 mt-2">
             3
           </p>
 
@@ -56,13 +57,13 @@ const Dashboard = () => {
 
 
 
-        <div className="bg-white shadow rounded-lg p-6 text-center">
+        <div className="bg-white rounded-lg shadow p-5 text-center">
 
-          <h2 className="text-gray-500 font-semibold text-lg">
+          <h2 className="text-gray-500 font-semibold text-base">
             Monthly Pay
           </h2>
 
-          <p className="text-4xl font-bold text-red-500 mt-2">
+          <p className="text-3xl font-bold text-red-500 mt-2">
             $1900
           </p>
 
@@ -77,10 +78,11 @@ const Dashboard = () => {
 
 
 
-      {/* LEAVE DETAILS */}
-      <div className="mt-12">
 
-        <h2 className="text-3xl font-bold text-center mb-8">
+      {/* LEAVE DETAILS */}
+      <div className="mt-8">
+
+        <h2 className="text-2xl font-bold text-center mb-6">
           Leave Details
         </h2>
 
@@ -91,15 +93,15 @@ const Dashboard = () => {
 
 
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-          <div className="bg-white shadow rounded-lg p-6 text-center">
+          <div className="bg-white rounded-lg shadow p-5 text-center">
 
             <h2 className="text-gray-500 font-semibold">
               Leave Applied
             </h2>
 
-            <p className="text-4xl font-bold text-teal-600 mt-2">
+            <p className="text-3xl font-bold text-teal-600 mt-2">
               2
             </p>
 
@@ -112,13 +114,13 @@ const Dashboard = () => {
 
 
 
-          <div className="bg-white shadow rounded-lg p-6 text-center">
+          <div className="bg-white rounded-lg shadow p-5 text-center">
 
             <h2 className="text-gray-500 font-semibold">
               Leave Approved
             </h2>
 
-            <p className="text-4xl font-bold text-green-600 mt-2">
+            <p className="text-3xl font-bold text-green-600 mt-2">
               2
             </p>
 
@@ -131,13 +133,13 @@ const Dashboard = () => {
 
 
 
-          <div className="bg-white shadow rounded-lg p-6 text-center">
+          <div className="bg-white rounded-lg shadow p-5 text-center">
 
             <h2 className="text-gray-500 font-semibold">
               Leave Pending
             </h2>
 
-            <p className="text-4xl font-bold text-yellow-500 mt-2">
+            <p className="text-3xl font-bold text-yellow-500 mt-2">
               1
             </p>
 
@@ -150,13 +152,13 @@ const Dashboard = () => {
 
 
 
-          <div className="bg-white shadow rounded-lg p-6 text-center">
+          <div className="bg-white rounded-lg shadow p-5 text-center">
 
             <h2 className="text-gray-500 font-semibold">
               Leave Rejected
             </h2>
 
-            <p className="text-4xl font-bold text-red-500 mt-2">
+            <p className="text-3xl font-bold text-red-500 mt-2">
               1
             </p>
 

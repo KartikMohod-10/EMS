@@ -1,28 +1,27 @@
+import { useState } from "react";
+
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
 
 const Layout = ({ children }) => {
 
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <div className="flex flex-col lg:flex-row min-h-screen overflow-x-hidden">
+    <div className="flex w-full min-h-screen overflow-hidden">
 
       {/* SIDEBAR */}
-      <Sidebar />
+      <Sidebar
+        isOpen={isOpen}
+        setIsOpen={setIsOpen}
+      />
 
+      {/* MAIN */}
+      <div className="flex-1 w-full">
 
+        <Topbar setIsOpen={setIsOpen} />
 
-
-
-      {/* MAIN CONTENT */}
-      <div className="flex-1 w-full overflow-hidden">
-
-        <Topbar />
-
-
-
-
-
-        <div className="p-4 md:p-6 bg-gray-100 min-h-screen w-full">
+        <div className="w-full p-4 bg-gray-100">
           {children}
         </div>
 

@@ -1,7 +1,6 @@
 import { useState } from "react";
 
-import Sidebar from "../components/Sidebar";
-import Topbar from "../components/Topbar";
+import Layout from "../components/Layout";
 
 import axios from "axios";
 import toast from "react-hot-toast";
@@ -30,11 +29,14 @@ const Settings = () => {
 
 
 
+
   const [formData, setFormData] = useState({
     oldPassword: "",
     newPassword: "",
     confirmPassword: "",
   });
+
+
 
 
 
@@ -55,9 +57,12 @@ const Settings = () => {
 
 
 
+
+
   const handleSubmit = async (e) => {
 
     e.preventDefault();
+
 
 
 
@@ -71,6 +76,8 @@ const Settings = () => {
         "Passwords do not match"
       );
     }
+
+
 
 
 
@@ -96,10 +103,22 @@ const Settings = () => {
         "Password Updated"
       );
 
+
+
+
+
+
+      setFormData({
+        oldPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      });
+
     } catch (error) {
 
       toast.error(
-        error.response?.data?.message
+        error.response?.data?.message ||
+        "Something went wrong"
       );
     }
   };
@@ -111,20 +130,21 @@ const Settings = () => {
 
 
 
+
+
+
+
   return (
-    <div className="flex">
+    <Layout>
 
-      <Sidebar />
+      <div className="flex justify-center items-center min-h-[80vh]">
 
+        <div className="bg-white shadow-xl rounded-xl w-full max-w-md p-5 md:p-8">
 
-
-
-
-
-
-      <div className="flex-1">
-
-        <Topbar />
+          {/* TITLE */}
+          <h1 className="text-2xl md:text-3xl font-bold text-center mb-6">
+            Change Password
+          </h1>
 
 
 
@@ -132,69 +152,69 @@ const Settings = () => {
 
 
 
-        <div className="flex justify-center items-center h-[90vh] bg-gray-100">
 
-          <div className="bg-white shadow-xl rounded-lg p-8 w-[400px]">
 
-            <h1 className="text-3xl font-bold mb-6">
+          {/* FORM */}
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-4"
+          >
+
+            {/* OLD PASSWORD */}
+            <input
+              type="password"
+              name="oldPassword"
+              placeholder="Old Password"
+              value={formData.oldPassword}
+              onChange={handleChange}
+              className="w-full border border-gray-300 p-3 rounded-lg outline-none focus:border-teal-600"
+            />
+
+
+
+
+
+
+
+
+
+            {/* NEW PASSWORD */}
+            <input
+              type="password"
+              name="newPassword"
+              placeholder="New Password"
+              value={formData.newPassword}
+              onChange={handleChange}
+              className="w-full border border-gray-300 p-3 rounded-lg outline-none focus:border-teal-600"
+            />
+
+
+            {/* CONFIRM PASSWORD */}
+            <input
+              type="password"
+              name="confirmPassword"
+              placeholder="Confirm Password"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              className="w-full border border-gray-300 p-3 rounded-lg outline-none focus:border-teal-600"
+            />
+
+
+            {/* BUTTON */}
+            <button
+              type="submit"
+              className="w-full bg-teal-600 hover:bg-teal-700 transition text-white p-3 rounded-lg cursor-pointer"
+            >
               Change Password
-            </h1>
+            </button>
 
-
-
-
-
-
-
-
-            <form onSubmit={handleSubmit}>
-
-              <input
-                type="password"
-                name="oldPassword"
-                placeholder="Old Password"
-                className="w-full border p-3 rounded mb-4"
-                onChange={handleChange}
-              />
-
-
-              <input
-                type="password"
-                name="newPassword"
-                placeholder="New Password"
-                className="w-full border p-3 rounded mb-4"
-                onChange={handleChange}
-              />
-
-
-              <input
-                type="password"
-                name="confirmPassword"
-                placeholder="Confirm Password"
-                className="w-full border p-3 rounded mb-4"
-                onChange={handleChange}
-              />
-
-
-
-
-
-
-
-
-              <button className="w-full bg-teal-600 text-white p-3 rounded">
-                Change Password
-              </button>
-
-            </form>
-
-          </div>
+          </form>
 
         </div>
 
       </div>
 
-    </div>
+    </Layout>
   );
 };
 
