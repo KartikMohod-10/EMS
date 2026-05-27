@@ -9,6 +9,9 @@ import employeeRoutes
 from "../server/📁 routes/employeeRoutes.js";
 import departmentRoutes
 from "../server/📁 routes/departmentRoutes.js";
+import salaryRoutes
+from "../server/📁 routes/salaryRoutes.js";
+import leaveRoutes from "../server/📁 routes/leaveRoutes.js";
 
 dotenv.config();
 
@@ -40,6 +43,16 @@ app.use("/api/auth", authRoutes);
 app.use(
   "/api/employees",
   employeeRoutes
+);
+
+app.use(
+  "/api/salary",
+  salaryRoutes
+);
+
+app.use(
+  "/api/leaves",
+  leaveRoutes
 );
 
 // Test Route

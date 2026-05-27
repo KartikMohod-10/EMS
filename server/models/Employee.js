@@ -59,6 +59,11 @@ const employeeSchema =
       type: String,
       required: true,
     },
+    
+    role: {
+  type: String,
+  default: "employee",
+},
 
   }, {
     timestamps: true,

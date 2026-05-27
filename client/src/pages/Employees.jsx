@@ -285,7 +285,7 @@ const Employees = () => {
 
 
                           <Link
-                            to={`/employee-salary/${employee._id}`}
+                            to={`/salary `}
                           >
 
                             <button className="bg-yellow-500 text-white px-3 py-2 rounded cursor-pointer">
